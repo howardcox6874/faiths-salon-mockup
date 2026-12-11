@@ -2,7 +2,7 @@
   'use strict';
   // ---- Salon contact settings (edit here) ----
   var SALON_PHONE_SMS = '+18456638620';
-  var SALON_EMAIL = 'faith@example.com'; // PLACEHOLDER — replace with Faith's real email
+  var SALON_EMAIL = 'fathyskins@gmail.com';
   var $ = function(id){return document.getElementById(id);};
 
   document.getElementById('yr').textContent = new Date().getFullYear();
@@ -35,7 +35,7 @@
   });
   function buildMessage(){
     var lines = [
-      "Hi Faith! I'd like to request an appointment:",
+      "Hi Rolling Heads Alternative Hair Salon! I'd like to request an appointment:",
       'Service: ' + $('svc').value,
       'Date: ' + prettyDate($('date').value) + ' (' + $('time').value + ')',
       'Name: ' + $('name').value.trim(),
@@ -94,9 +94,9 @@
     if(e.key==='Home') setPos(0); if(e.key==='End') setPos(100);
   });
   var alts = {
-    1:['Before: flat dark brown (sample)','After: soft caramel balayage (sample)'],
-    2:['Before: gray hair (sample)','After: rich chestnut gray coverage (sample)'],
-    3:['Before: banded, brassy color (sample)','After: vibrant copper after correction (sample)']
+    1:['Before: flat dark brown (sample)','After: electric magenta color melt (sample)'],
+    2:['Before: gray hair (sample)','After: neon teal and magenta split-dye (sample)'],
+    3:['Before: banded, brassy color (sample)','After: crimson and violet melt (sample)']
   };
   document.querySelectorAll('.thumb').forEach(function(b){
     b.addEventListener('click', function(){
@@ -126,10 +126,10 @@
     if(!fb || !fa){ say('Please choose both a before and an after photo.'); return; }
     if(!$('share-ok').checked){ say('Please tick the box to let the salon feature your photos.'); return; }
     var caption = $('share-name').value.trim();
-    var text = (caption ? caption + '\n' : '') + 'My before & after at Faith\'s Hair Salon! #FaithsHairSalon';
+    var text = (caption ? caption + '\n' : '') + 'My before & after at Rolling Heads Alternative Hair Salon! #RollingHeadsSalon';
     $('share-mail').href = 'mailto:' + SALON_EMAIL + '?subject=' + encodeURIComponent('My before & after photos') + '&body=' + encodeURIComponent(text + '\n\n(Please attach your two photos)');
     $('share-mail').textContent = SALON_EMAIL;
-    var data = { files:[fb, fa], title:"Faith's Hair Salon", text:text };
+    var data = { files:[fb, fa], title:"Rolling Heads Alternative Hair Salon", text:text };
     if(navigator.canShare && navigator.canShare({files:data.files}) && navigator.share){
       navigator.share(data).then(function(){ say('Thank you! Photos are reviewed by the salon before they appear on the site.', true); })
         .catch(function(err){ if(err && err.name!=='AbortError') $('share-fallback').hidden = false; });
